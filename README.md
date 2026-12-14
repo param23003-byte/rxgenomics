@@ -55,10 +55,28 @@ pnpm verify   # the 180 study test cases
 pnpm test     # all tests, including engine edge cases
 ```
 
-Current status: **199 passing.** Run this before every deployment and keep the output
+Current status: **273 passing.** Run this before every deployment and keep the output
 as the Level 1 quality record.
 
-## Study mode
+## Expert evaluation (Phase II)
+
+`/review` runs the two expert instruments, both writing to the study database:
+
+- **Level 2, content validity.** 5–7 experts rate each of the six output screens
+  for relevance and clarity on a 4-point scale. `/review/admin` reports I-CVI
+  (threshold 0.78), S-CVI/Ave (0.90), S-CVI/UA and chance-corrected κ\*.
+- **Level 3, heuristic evaluation.** 3–5 evaluators inspect the interface against
+  Nielsen's 10 heuristics and rate each problem 0–4 for severity.
+
+An evaluator's code prefix picks the instrument: `E-01` opens the expert rating,
+`H-01` the heuristic form. No names are stored, as with participants. The run
+book is `study/PHASE2-EVALUATION.md`.
+
+Experts rate the clarity and relevance of the outputs, **not** whether each
+recommendation matches CPIC — the knowledge base is built from CPIC, so that is
+true by construction and is not a study outcome.
+
+## Study mode (Phase III)
 
 `/study` records Phase III usability sessions: task success, time per task,
 errors, SUS and TAM, exported as CSV for SPSS. It needs a Postgres database and
@@ -66,8 +84,8 @@ a facilitator token; see `study/STUDY-MODE-SETUP.md`. The drug checker works
 without either.
 
 Study instruments live in `study/`: the case scenarios (`scenarios.ts`, with the
-facilitator handout in `CASE-SCENARIOS.md`) and the TAM questionnaire draft.
-Both are drafts pending Guide and Ethics Committee approval.
+facilitator handout in `CASE-SCENARIOS.md`), the TAM questionnaire draft, and the
+Phase II run book. All are drafts pending Guide and Ethics Committee approval.
 
 ## Known limits
 

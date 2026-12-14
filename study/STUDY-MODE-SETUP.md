@@ -9,9 +9,10 @@ errors, SUS and TAM. The drug checker works without any of this; only the
 1. **Add a Postgres database.** In the Vercel project: Storage → Marketplace →
    Neon. Pick the region closest to Ahmedabad. Vercel sets `DATABASE_URL`
    automatically.
-2. **Create the tables.** Open the Neon SQL editor and paste the contents of
-   `drizzle/0000_study_tables.sql`, then run it. (Locally you can instead run
-   `pnpm exec drizzle-kit push`.)
+2. **Create the tables.** Open the Neon SQL editor and run each file in
+   `drizzle/` in order: `0000_study_tables.sql`, then
+   `0001_phase2_evaluation.sql` (the Phase II expert evaluation tables).
+   Locally you can instead run `pnpm exec drizzle-kit migrate`.
 3. **Set the facilitator token.** In Vercel → Settings → Environment Variables,
    add `STUDY_ADMIN_TOKEN` with a long random value. Without it, the session
    list and CSV export refuse every request.

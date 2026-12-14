@@ -1,4 +1,4 @@
-import { boolean, integer, jsonb, pgTable, real, serial, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { boolean, integer, jsonb, pgTable, real, serial, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 
 /**
  * Study data (Phase III). Participants are identified by study ID only (P-001);
@@ -40,6 +40,62 @@ export const taskResults = pgTable("task_results", {
   /** Checks that returned an input error (unknown allele, invalid format, no genotype). */
   inputErrors: integer("input_errors").notNull(),
   checksRun: integer("checks_run").notNull(),
+});
+
+/**
+ * Phase II evaluators: the expert content panel (E-01...) and the heuristic
+ * evaluators (H-01...). As with participants, only a study code is stored.
+ */
+export const evaluators = pgTable("evaluators", {
+  id: text("id").primaryKey(), // E-01 | H-01
+  role: text("role").notNull(), // content_expert | heuristic_evaluator
+  profession: text("profession"),
+  experienceYears: real("experience_years"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+/**
+ * One row per expert per output screen (Level 2, Content Validity Index).
+ * Unique on (evaluator, screen) so that an expert revising a rating replaces it
+ * rather than being counted twice in the I-CVI denominator.
+ */
+export const cviRatings = pgTable(
+  "cvi_ratings",
+  {
+    id: serial("id").primaryKey(),
+    evaluatorId: text("evaluator_id")
+      .notNull()
+      .references(() => evaluators.id),
+    screenId: text("screen_id").notNull(),
+    relevance: integer("relevance").notNull(), // 1-4
+    clarity: integer("clarity").notNull(), // 1-4
+    comment: text("comment"),
+    platformVersion: text("platform_version").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [uniqueIndex("cvi_ratings_evaluator_screen_idx").on(table.evaluatorId, table.screenId)],
+);
+
+/** One row per usability problem reported (Level 3, heuristic evaluation). */
+export const heuristicIssues = pgTable("heuristic_issues", {
+  id: serial("id").primaryKey(),
+  evaluatorId: text("evaluator_id")
+    .notNull()
+    .references(() => evaluators.id),
+  pageUrl: text("page_url").notNull(),
+  screenId: text("screen_id"),
+  heuristic: integer("heuristic").notNull(), // 1-10, Nielsen
+  severity: integer("severity").notNull(), // 0-4
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  recommendation: text("recommendation"),
+  /** Facilitator triage, for tracking Phase IV refinement. */
+  status: text("status").default("open").notNull(),
+  resolvedInVersion: text("resolved_in_version"),
+  duplicateOf: integer("duplicate_of"),
+  platformVersion: text("platform_version").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
 export const questionnaireResponses = pgTable("questionnaire_responses", {
