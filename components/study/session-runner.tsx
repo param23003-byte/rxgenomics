@@ -43,7 +43,6 @@ export function SessionRunner({
     checksRun.current = 0;
     inputErrors.current = 0;
     setAnswer("");
-    setSaving(false);
     setError(null);
     window.scrollTo({ top: 0 });
   }, [index]);
@@ -117,8 +116,7 @@ export function SessionRunner({
         </CardContent>
       </Card>
 
-      {/* Keyed so each case starts with an empty checker, not the previous case's result. */}
-      <PgxEvaluator key={scenario.id} drugs={drugs} hints={hints} onResult={onResult} />
+      <PgxEvaluator drugs={drugs} hints={hints} onResult={onResult} />
 
       <Card>
         <CardHeader>

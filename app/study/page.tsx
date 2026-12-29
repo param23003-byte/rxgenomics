@@ -1,12 +1,7 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { EnrolmentForm } from "@/components/study/enrolment-form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { isDbConfigured } from "@/lib/db";
 import { DEFAULT_SCENARIOS_PER_PARTICIPANT } from "@/lib/study/assign";
-
-// Checked per request, so the page is right as soon as the database is connected.
-export const dynamic = "force-dynamic";
 
 export default function StudyStartPage() {
   if (!isDbConfigured()) {
@@ -25,7 +20,6 @@ export default function StudyStartPage() {
             Also set <code className="font-mono">STUDY_ADMIN_TOKEN</code>, which protects the facilitator export.
           </p>
           <p>The drug checker works without a database and is unaffected.</p>
-          <StudyLinks />
         </CardContent>
       </Card>
     );
@@ -38,20 +32,6 @@ export default function StudyStartPage() {
         <p className="mt-1 text-sm text-muted-foreground">Phase III — user usability testing.</p>
       </div>
       <EnrolmentForm defaultScenarioCount={DEFAULT_SCENARIOS_PER_PARTICIPANT} />
-      <StudyLinks />
-    </div>
-  );
-}
-
-function StudyLinks() {
-  return (
-    <div className="flex flex-wrap gap-3 pt-2">
-      <Button asChild variant="outline">
-        <Link href="/study/preview">Preview the SUS and TAM forms</Link>
-      </Button>
-      <Button asChild variant="ghost">
-        <Link href="/study/admin">Facilitator results</Link>
-      </Button>
     </div>
   );
 }

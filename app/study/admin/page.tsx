@@ -7,8 +7,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { AcceptanceResults } from "@/components/study/acceptance-results";
-import type { AcceptanceSummary } from "@/lib/study/stats";
 import { susAdjective } from "@/lib/study/sus";
 
 type Summary = {
@@ -26,7 +24,7 @@ type Summary = {
 
 export default function StudyAdminPage() {
   const [token, setToken] = useState("");
-  const [data, setData] = useState<{ sessions: Summary[]; totals: { sessions: number; completed: number; meanSus: number | null }; acceptance: AcceptanceSummary } | null>(null);
+  const [data, setData] = useState<{ sessions: Summary[]; totals: { sessions: number; completed: number; meanSus: number | null } } | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -96,8 +94,6 @@ export default function StudyAdminPage() {
               </Card>
             ))}
           </div>
-
-          <AcceptanceResults summary={data.acceptance} />
 
           <Card>
             <CardHeader>

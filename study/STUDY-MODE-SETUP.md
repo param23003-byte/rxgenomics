@@ -66,13 +66,6 @@ Go to `/study/admin`, enter the facilitator token, then download:
 - **Tasks CSV** — one row per case scenario attempted, for the effectiveness and
   efficiency endpoints.
 
-The same page shows SUS and the three TAM constructs as mean and SD per user
-group, with Cronbach's alpha per construct, for completed sessions. The ANOVA or
-Kruskal-Wallis comparison is still done in SPSS or PSPP from the CSV.
-
-`/study/preview` shows both questionnaires without a database and saves nothing.
-Use it to show the forms to the Guide or the Ethics Committee.
-
 Both files include `platform_version`, so data collected before and after a
 change to the system can always be told apart.
 

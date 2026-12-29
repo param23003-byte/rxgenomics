@@ -1,7 +1,6 @@
 import { desc, eq } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import { participants, questionnaireResponses, sessions, taskResults } from "@/lib/db/schema";
-import { summariseAcceptance } from "@/lib/study/stats";
 import { adminDenied, isAdminRequest } from "@/lib/study/admin";
 
 /** Facilitator view: one summary row per session, newest first. */
@@ -43,9 +42,6 @@ export async function GET(req: Request) {
 
   const completed = summaries.filter((s) => s.completedAt);
   const susScores = completed.map((s) => s.susScore).filter((n): n is number => n != null);
-  const tamBySession = new Map(
-    allQuestionnaires.filter((q) => q.instrument === "TAM").map((q) => [q.sessionId, q.responses]),
-  );
 
   return Response.json({
     sessions: summaries,
@@ -54,8 +50,5 @@ export async function GET(req: Request) {
       completed: completed.length,
       meanSus: susScores.length ? Number((susScores.reduce((a, b) => a + b, 0) / susScores.length).toFixed(1)) : null,
     },
-    acceptance: summariseAcceptance(
-      completed.map((s) => ({ group: s.group, sus: s.susScore, tam: tamBySession.get(s.id) ?? null })),
-    ),
   });
 }

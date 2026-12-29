@@ -22,9 +22,6 @@ export default function HomePage() {
               Open the evaluator <ArrowRight data-icon="inline-end" />
             </Link>
           </Button>
-          <Button asChild size="lg" variant="outline">
-            <Link href="/study">Usability study</Link>
-          </Button>
           <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
             <ShieldCheck className="size-4" aria-hidden="true" /> Research prototype. Not for clinical use.
           </span>
