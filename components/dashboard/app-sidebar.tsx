@@ -1,6 +1,6 @@
 "use client";
 
-import { FlaskConical, Dna, ScanSearch, BookOpen, Pill } from "lucide-react";
+import { FlaskConical, Dna, ScanSearch, BookOpen, Pill, ClipboardList } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
@@ -10,6 +10,7 @@ const navItems = [
   { title: "Full patient check", url: "/panel", icon: ScanSearch },
   { title: "Gene library", url: "/gene-library", icon: BookOpen },
   { title: "Medication lookup", url: "/drug-library", icon: Pill },
+  { title: "Usability study", url: "/study", icon: ClipboardList },
 ];
 
 export function AppSidebar() {

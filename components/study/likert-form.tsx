@@ -27,6 +27,7 @@ export function LikertForm({
   sessionId,
   nextHref,
   openQuestions = [],
+  onPreviewSubmit,
 }: {
   title: string;
   description: string;
@@ -35,6 +36,8 @@ export function LikertForm({
   sessionId: string;
   nextHref: string;
   openQuestions?: string[];
+  /** Preview mode: receives the answers instead of saving them to the study database. */
+  onPreviewSubmit?: (responses: Record<string, number>) => void;
 }) {
   const router = useRouter();
   const [responses, setResponses] = useState<Record<string, number>>({});
@@ -47,6 +50,10 @@ export function LikertForm({
 
   async function submit() {
     if (!complete) return;
+    if (onPreviewSubmit) {
+      onPreviewSubmit(responses);
+      return;
+    }
     setSaving(true);
     setError(null);
     try {
